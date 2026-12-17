@@ -1,149 +1,131 @@
 <div align="center">
 
-# 🌌 The Starlit Love Capsule
+<img src="public/favicon.svg" width="64" alt="The Starlit Love Capsule icon" />
 
-**An interactive 20th birthday & 1st Anniversary digital time capsule crafted with React 18, Vite 6, and Framer Motion.**
+<h1>The Starlit Love Capsule</h1>
 
-[![React 18](https://img.shields.io/badge/React-18.3-61DAFB?style=flat-square&logo=react&logoColor=black)](https://react.dev/)
-[![Vite 6](https://img.shields.io/badge/Vite-6.0-646CFF?style=flat-square&logo=vite&logoColor=white)](https://vite.dev/)
-[![Tailwind CSS v4](https://img.shields.io/badge/Tailwind-v4.0-38BDF8?style=flat-square&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
-[![Framer Motion](https://img.shields.io/badge/Framer_Motion-11.0-FF0055?style=flat-square&logo=framer&logoColor=white)](https://www.framer.com/motion/)
-[![Web Audio API](https://img.shields.io/badge/Audio-Web_Audio_API-F59E0B?style=flat-square)](https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API)
-[![License: MIT](https://img.shields.io/badge/License-MIT-10B981?style=flat-square)](./LICENSE)
+<p>
+  Interactive 20th birthday and 1st anniversary digital time capsule built with React 18, Vite 6, Tailwind CSS v4, Framer Motion, and the Web Audio API.
+</p>
 
-<p align="center">
-  <em>Designed with a <strong>Midnight Starlight & Champagne Romance</strong> aesthetic, combining 2D character illustrations, tactile analog mechanics, and a strict privacy-first architecture.</em>
+<p>
+  <a href="package.json"><img src="https://img.shields.io/badge/Version-1.0.0-090A10?style=flat-square" alt="Version 1.0.0" /></a>
+  <a href="https://react.dev/"><img src="https://img.shields.io/badge/React-18.3-61DAFB?style=flat-square&logo=react&logoColor=black" alt="React 18.3" /></a>
+  <a href="https://vite.dev/"><img src="https://img.shields.io/badge/Vite-6.0-646CFF?style=flat-square&logo=vite&logoColor=white" alt="Vite 6.0" /></a>
+  <a href="https://tailwindcss.com/"><img src="https://img.shields.io/badge/Tailwind_CSS-4.0-38BDF8?style=flat-square&logo=tailwindcss&logoColor=white" alt="Tailwind CSS 4.0" /></a>
+  <a href="https://www.framer.com/motion/"><img src="https://img.shields.io/badge/Framer_Motion-11.11-FF0055?style=flat-square&logo=framer&logoColor=white" alt="Framer Motion 11.11" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-15803D?style=flat-square" alt="License MIT" /></a>
+</p>
+
+<p>
+  <a href="#interactive-acts">Interactive Acts</a> &middot;
+  <a href="#privacy-and-media-loading">Privacy &amp; Media</a> &middot;
+  <a href="#tech-stack">Tech Stack</a> &middot;
+  <a href="#quickstart">Quickstart</a> &middot;
+  <a href="#project-structure">Project Structure</a> &middot;
+  <a href="#documentation">Documentation</a> &middot;
+  <a href="#license">License</a>
 </p>
 
 </div>
 
----
+The Starlit Love Capsule is a five-act single-page web gift designed around a midnight starlight and champagne-rose palette. It combines 2D character illustrations, an interactive starfield canvas, Web Audio synthesis, microphone candle detection, and a privacy-first photo loader that never commits personal photographs to Git.
 
-## Interactive Chapters
+## Interactive Acts
 
-1. **Act 1 · Our Little Love Capsule (`HeroSealedLetter`)**
-   - Interactive starlight & constellation canvas (`requestAnimationFrame` at 60 FPS with pointer parallax).
-   - Heart-sealed origami envelope that unfolds when tapped.
-   - 2D character duo micro-animation: the boy character hops and leans closer with a floating heart while the girl character springs in with a joyful double-hop and sparkle bridge.
-2. **Act 2 · Our Memory Mixtape (`RetroCassettePlayer`)**
-   - Retro analog cassette deck with mechanical spinning tape reels synchronized with playback progress.
-   - Zero-dependency Web Audio API music-box synthesizer (`soundEngine.js`) with tactile tape-click sounds, envelope chimes, and celebratory chords.
-   - Synchronized lyric whisper box and support for loading custom MP3 files locally.
-3. **Act 3 · Our Polaroid Memories (`ConstellationGallery`)**
-   - Asymmetrical polaroid photo grid with 3D pointer-tilt interaction and handwritten notes.
-   - Accessible native `<dialog closedby="any">` lightbox showing dates, locations, and full memory stories.
-   - Automatic SVG starlight constellation fallback when private local photos are absent.
-4. **Act 4 · Celebrating Your Twentieth (`BirthdayCandleSection`)**
-   - Interactive birthday cake celebrating November 4th & turning 20 (`Cheers to Twenty`).
-   - Blow out the candle using either your device microphone (`navigator.mediaDevices.getUserMedia` + Web Audio API frequency analysis) or the one-tap button.
-   - Triggers gentle smoke wisps, champagne-and-rose confetti stardust, and reveals a birthday letter.
-5. **Act 5 · Our Very First Year (`AnniversarySection`)**
-   - Permanently locked live counter from **November 4, 2024** (`Days`, `Hours`, `Minutes`, `Seconds` in `tabular-nums`) celebrating 1 Year Together.
-   - Slow crossfade portrait frame and a dedicated 1st Anniversary letter.
-   - Floating 2D companion in the corner (`AmbientCompanion`) with quick music controls.
+| Act | Component | Interactive Behavior |
+| :--- | :--- | :--- |
+| Act 1: Our Little Love Capsule | `HeroSealedLetter.jsx` | Heart-sealed origami envelope with 2D character hop choreography (`2d1.png`, `2d2.png`) over the 60 FPS parallax `StarlightCanvas` |
+| Act 2: Our Memory Mixtape | `RetroCassettePlayer.jsx` | Analog cassette deck with spinning reels synced to playback, Web Audio music-box melodies (`soundEngine.js`), lyric notes, and local MP3 loading |
+| Act 3: Our Polaroid Memories | `ConstellationGallery.jsx` | 3D pointer-tilt polaroid grid with a native `<dialog closedby="any">` lightbox and automatic SVG constellation fallbacks |
+| Act 4: Celebrating Your Twentieth | `BirthdayCandleSection.jsx` | Interactive cake celebrating November 4 with microphone blow detection (`getUserMedia` + Web Audio frequency analysis) or one-tap blow-out, smoke particles, confetti, and birthday letter |
+| Act 5: Our Very First Year | `AnniversarySection.jsx` | Live counter locked to November 4, 2024 (`Days`, `Hours`, `Minutes`, `Seconds` in `tabular-nums`), crossfade portrait frame, and anniversary letter |
+| Ambient Controls | `AmbientCompanion.jsx` | Floating 2D corner companion providing quick playback controls across all sections |
 
----
+## Privacy and Media Loading
 
-## Tech Stack
-
-- **Framework:** [React 18](https://react.dev/) + [Vite 6](https://vite.dev/)
-- **Styling:** [Tailwind CSS v4](https://tailwindcss.com/) (`@tailwindcss/vite`)
-- **Animation:** [Framer Motion](https://www.framer.com/motion/) + [Canvas Confetti](https://github.com/catdad/canvas-confetti)
-- **Icons:** [Lucide React](https://lucide.dev/)
-- **Audio & Sensors:** Native Web Audio API & MediaStream Microphone API
-- **Typography:** `Cormorant Garamond` (Display), `Plus Jakarta Sans` (Body & UI), `Caveat` (Handwritten Notes)
-
----
-
-## Privacy-First Photo Architecture
-
-Personal photographs are **strictly excluded** from Git via [`.gitignore`](./.gitignore):
+Personal photographs are excluded from version control through [`.gitignore`](.gitignore):
 
 - `public/memories/` (ignored)
 - `src/assets/memories/` (ignored)
-- `.env` / `.env.local` (ignored)
+- `.env` and `.env.local` (ignored)
 
-### How Photos Are Loaded
+Photos resolve in three steps:
 
-1. **Local Development:** Place 12 photos named `memory-01.jpg` through `memory-12.jpg` inside `public/memories/`.
-2. **Private Cloud Hosting (Optional for Production):** Set `VITE_PRIVATE_MEDIA_BASE_URL` in your `.env.local` or deployment environment variables (see [`.env.example`](./.env.example)) pointing to your private storage bucket.
-3. **Automatic Fallback:** If neither local files nor a private URL are present (e.g., when cloned directly from GitHub), each polaroid gracefully renders a custom Starlight Constellation SVG illustration.
+1. For local development, place up to 12 images named `memory-01.jpg` through `memory-12.jpg` inside `public/memories/`.
+2. For private production hosting, set `VITE_PRIVATE_MEDIA_BASE_URL` in `.env.local` or your deployment environment variables (see [`.env.example`](.env.example)) pointing to your private storage base URL without a trailing slash.
+3. When neither local files nor a private URL are available, each polaroid falls back to a Starlight Constellation SVG defined in `src/data/memoriesData.js`.
 
----
+## Tech Stack
 
-## Getting Started
+| Layer | Technology |
+| :--- | :--- |
+| Framework & Build | React `18.3.1`, Vite `6.0.1` (`@vitejs/plugin-react` `4.3.4`) |
+| Styling & Icons | Tailwind CSS `4.0.0` (`@tailwindcss/vite`), `lucide-react` `0.460.0` |
+| Motion & Effects | Framer Motion `11.11.17`, `canvas-confetti` `1.9.3`, HTML5 Canvas |
+| Audio & Sensors | Native Web Audio API (`src/utils/soundEngine.js`), MediaStream Microphone API (`getUserMedia`) |
+| Typography | `Cormorant Garamond` (display), `Plus Jakarta Sans` (body/UI), `Caveat` (handwritten notes) |
+| Hosting Config | Vercel (`vercel.json` with `nosniff`, `DENY`, and `strict-origin-when-cross-origin` headers) |
 
-### 1. Clone the repository
+## Quickstart
 
 ```bash
+# 1. Clone and install dependencies
 git clone https://github.com/4jeeh/starlit-love-capsule.git
 cd starlit-love-capsule
-```
-
-### 2. Install dependencies
-
-```bash
 npm install
-```
 
-### 3. Add local photos (optional)
+# 2. Optional: add local private photos (git-ignored)
+# Place memory-01.jpg through memory-12.jpg inside public/memories/
 
-Copy your private photos (`memory-01.jpg` to `memory-12.jpg`) into `public/memories/`. They are automatically protected by `.gitignore`.
-
-### 4. Start the development server
-
-```bash
+# 3. Start the dev server (http://localhost:5173)
 npm run dev
-```
 
-Open `http://localhost:5173` in your browser.
-
-### 5. Build for production
-
-```bash
+# 4. Build and preview for production
 npm run build
 npm run preview
 ```
-
----
 
 ## Project Structure
 
 ```text
 starlit-love-capsule/
 ├── public/
-│   ├── favicon.svg                  # Custom Midnight & Champagne heart-star favicon
-│   └── memories/                    # Git-ignored local private photos (memory-01..12.jpg)
+│   ├── favicon.svg                    # Heart-and-frame vector favicon
+│   └── memories/                      # Git-ignored local photos (memory-01..12.jpg)
 ├── src/
 │   ├── assets/
-│   │   └── characters/              # 2D boy & girl character illustrations (2d1.png, 2d2.png)
+│   │   └── characters/                # 2D character illustrations (2d1.png, 2d2.png)
 │   ├── components/
-│   │   ├── AmbientCompanion.jsx     # Floating 2D corner companion & music toggle
-│   │   ├── AnniversarySection.jsx   # Locked Nov 4, 2024 counter, crossfade frame & letter
-│   │   ├── BirthdayCandleSection.jsx# 20th birthday cake, mic blow sensor & birthday letter
-│   │   ├── ConstellationGallery.jsx # 3D tilt polaroid grid & native <dialog> lightbox
-│   │   ├── HeroSealedLetter.jsx     # Hero section, character hop animation & origami letter
-│   │   ├── RetroCassettePlayer.jsx  # Analog cassette deck & synchronized lyrics
-│   │   └── StarlightCanvas.jsx      # 60 FPS interactive night sky & constellation canvas
+│   │   ├── AmbientCompanion.jsx       # Floating 2D corner companion and audio controls
+│   │   ├── AnniversarySection.jsx     # Live Nov 4, 2024 counter, portrait frame, letter
+│   │   ├── BirthdayCandleSection.jsx  # Birthday cake, mic blow sensor, confetti, letter
+│   │   ├── ConstellationGallery.jsx   # 3D tilt polaroid grid and native <dialog> lightbox
+│   │   ├── HeroSealedLetter.jsx       # Origami envelope and character animation
+│   │   ├── RetroCassettePlayer.jsx    # Analog cassette player and synchronized lyrics
+│   │   └── StarlightCanvas.jsx        # 60 FPS interactive starlight canvas
 │   ├── data/
-│   │   └── memoriesData.js          # Polaroid stories, notes & SVG constellation fallbacks
+│   │   └── memoriesData.js            # Stories, notes, and SVG constellation fallbacks
 │   ├── utils/
-│   │   └── soundEngine.js           # Web Audio API music-box synth & custom MP3 player
+│   │   └── soundEngine.js             # Web Audio synthesizer and custom MP3 playback
 │   ├── App.jsx
 │   ├── index.css
 │   └── main.jsx
-├── .env.example
-├── .gitignore
-├── DESIGN.md
-├── LICENSE
-├── PRODUCT.md
+├── .env.example                       # Optional VITE_PRIVATE_MEDIA_BASE_URL template
+├── vercel.json                        # Vite build and security header config
+├── DESIGN.md                          # Visual system and typography notes
+├── PRODUCT.md                         # Product brief and five-act specification
 ├── package.json
-├── vercel.json
-└── vite.config.js
+├── vite.config.js
+├── LICENSE                            # MIT License
+└── README.md
 ```
 
----
+## Documentation
+
+- [`PRODUCT.md`](PRODUCT.md): occasion scope, five-act narrative structure, and feature requirements
+- [`DESIGN.md`](DESIGN.md): color palette, typography scale, and motion direction
 
 ## License
 
-Released under the [MIT License](./LICENSE).
+Released under the [MIT License](LICENSE).
