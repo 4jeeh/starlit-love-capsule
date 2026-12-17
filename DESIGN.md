@@ -1,7 +1,7 @@
 # DESIGN.md — The Starlit Love Capsule
 
 ## Visual World & Art Direction
-- **Theme:** Midnight Starlight & Champagne Romance (`place-carries-it` direction adapted to brand palette & typography)
+- **Theme:** Midnight Starlight & Champagne Romance
 - **Mode:** Experience
 
 ## Color Tokens
